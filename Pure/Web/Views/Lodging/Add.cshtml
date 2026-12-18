@@ -1,0 +1,28 @@
+@model BreakAway.Models.Lodging.AddViewModel
+
+@{
+    ViewBag.Title = "Add lodging";
+}
+@Html.ActionLink("Back to lodging list", "Index")
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary()
+    <fieldset>
+        <legend>Lodging Information</legend>
+        <div>
+            @Html.LabelFor(p => p.Name, labelText: "Name:")
+            @Html.TextBoxFor(p => p.Name)
+        </div>
+        <div>
+            @Html.LabelFor(p => p.LocationId, labelText: "Destination:")
+            @Html.DropDownListFor(p => p.LocationId, Model.Destinations, "--- Select destination ---")
+        </div>
+        <div>
+            @Html.LabelFor(p => p.ContactId, labelText: "Contact:")
+            @Html.DropDownListFor(p => p.ContactId, Model.Contacts, "--- Select contact ---")
+        </div>
+    </fieldset>
+    <input type="submit" value="Save" />
+}

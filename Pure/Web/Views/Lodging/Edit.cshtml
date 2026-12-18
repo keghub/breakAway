@@ -1,0 +1,34 @@
+@model BreakAway.Models.Lodging.EditViewModel
+
+@{
+    ViewBag.Title = "Edit lodging";
+}
+@Html.ActionLink("Back to lodging list", "Index")
+
+@if (!string.IsNullOrEmpty(ViewBag.message))
+{
+    <p style="font-style:italic">@ViewBag.message</p>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(p => p.Id)
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary()
+    <fieldset>
+        <legend>Lodging Information</legend>
+        <div>
+            @Html.LabelFor(p => p.Name, labelText: "Name:")
+            @Html.TextBoxFor(p => p.Name)
+        </div>
+        <div>
+            @Html.LabelFor(p => p.LocationId, labelText: "Destination:")
+            @Html.DropDownListFor(p => p.LocationId, Model.Destinations, "--- Select destination ---")
+        </div>
+        <div>
+            @Html.LabelFor(p => p.ContactId, labelText: "Contact:")
+            @Html.DropDownListFor(p => p.ContactId, Model.Contacts, "--- Select contact ---")
+        </div>
+    </fieldset>
+    <input type="submit" value="Save" />
+}

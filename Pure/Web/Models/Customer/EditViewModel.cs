@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -23,11 +24,13 @@ namespace BreakAway.Models.Customer
 
         public string Notes { get; set; }
 
-        public int PrimaryActivityId { get; set; }
+        [Required]
+        public int? PrimaryActivityId { get; set; }
 
         public IEnumerable<SelectListItem> Activities { get; set; }
 
-        public int PrimaryDestinationId { get; set; }
+        [Required]
+        public int? PrimaryDestinationId { get; set; }
 
         public IEnumerable<SelectListItem> Destinations { get; set; }
     }

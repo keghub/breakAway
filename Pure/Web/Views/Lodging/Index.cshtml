@@ -1,0 +1,38 @@
+@model BreakAway.Models.Lodging.IndexViewModel
+
+@{
+    ViewBag.Title = "Lodgings";
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.message))
+{
+    <p>@ViewBag.message</p>
+}
+
+@Html.ActionLink("Add a new Lodging", "Add", "Lodging")
+
+<table>
+    <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Destination</th>
+        <th>Contact</th>
+        <th></th>
+    </tr>
+    @foreach (var lodging in Model.Lodgings)
+    {
+        <tr>
+            <td>@Html.ActionLink("Details", "Edit", new { id = lodging.Id })</td>
+            <td>@lodging.Name</td>
+            <td>@lodging.Destination</td>
+            <td>@lodging.ContactName</td>
+            <td>
+                @using (Html.BeginForm("Delete", "Lodging", new { id = lodging.Id }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="submit" value="Delete" onclick="return confirm('Delete this lodging?');" />
+                }
+            </td>
+        </tr>
+    }
+</table>
