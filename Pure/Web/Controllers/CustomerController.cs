@@ -112,7 +112,10 @@ namespace BreakAway.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return RedirectToAction("Edit","Customer", model);
+                model.Activities = GetActivities();
+                model.Destinations = GetDestinations();
+                model.CustomerTypes = GetCustomerTypes();
+                return View("Edit", model);
             }
 
             var customer = _repository.Customers.FirstOrDefault(p => p.Id == model.Id);
@@ -153,7 +156,10 @@ namespace BreakAway.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return RedirectToAction("Add", "Customer", new { message = "Customer not created" });
+                model.Activities = GetActivities();
+                model.Destinations = GetDestinations();
+                model.CustomerTypes = GetCustomerTypes();
+                return View("Add", model);
             }
 
             var customer = new Customer

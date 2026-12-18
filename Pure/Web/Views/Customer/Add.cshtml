@@ -15,6 +15,7 @@
 {
     @Html.HiddenFor(p => p.Id);
     @Html.AntiForgeryToken();
+    @Html.ValidationSummary()
     <fieldset>
         <legend>Customer Information</legend>
         <div>

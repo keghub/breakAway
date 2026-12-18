@@ -1,0 +1,12 @@
+@using Web
+@{
+    ViewBag.Title = "Customers";
+}
+
+@section scripts {
+    @ViteReactHelper.RenderScript("src/apps/customer/main.tsx")
+}
+
+@Html.AntiForgeryToken()
+<div id="customer-app"
+     data-base-path="@Url.Content("~/ReactCustomer")"></div>
